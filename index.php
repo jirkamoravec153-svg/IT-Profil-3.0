@@ -1,4 +1,7 @@
 <?php
+// Start session for flash messages
+session_start();
+
 // Load profile data from JSON
 $profileJson = file_get_contents('profile.json');
 $profile = json_decode($profileJson, true);
@@ -11,6 +14,15 @@ if ($profile === null) {
 // Get profile data
 $name = htmlspecialchars($profile['name'] ?? 'Neznámý');
 $tagline = htmlspecialchars($profile['tagline'] ?? '');
+
+// Get flash messages
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+$success = isset($_SESSION['success']) ? $_SESSION['success'] : '';
+
+// Clear flash messages
+unset($_SESSION['errors']);
+unset($_SESSION['success']);
+unset($_SESSION['form_data']);
 ?>
 <!DOCTYPE html>
 <html lang="cs">
@@ -181,6 +193,24 @@ $tagline = htmlspecialchars($profile['tagline'] ?? '');
 
                 <div class="contact-form">
                     <h3>Pošli mi zprávu</h3>
+                    
+                    <?php if (!empty($errors)): ?>
+                    <div class="form-message error">
+                        <strong>Chyba:</strong>
+                        <ul>
+                            <?php foreach ($errors as $error): ?>
+                            <li><?php echo htmlspecialchars($error); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($success)): ?>
+                    <div class="form-message success">
+                        <?php echo htmlspecialchars($success); ?>
+                    </div>
+                    <?php endif; ?>
+                    
                     <form id="contactForm" method="POST" action="process-contact.php">
                         <div class="form-group">
                             <label for="name">Jméno *</label>

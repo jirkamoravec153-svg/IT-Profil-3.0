@@ -63,83 +63,15 @@ document.querySelectorAll('.skill-item, .goal-card, .interest-item, .about-card'
 });
 
 // ============================================
-// CONTACT FORM FUNCTIONALITY
+// CONTACT FORM - CLIENT SIDE FEEDBACK ONLY
 // ============================================
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const subject = document.getElementById('subject').value.trim();
-        const message = document.getElementById('message').value.trim();
-        const formMessage = document.getElementById('formMessage');
-
-        // Validace
-        if (!name || !email || !subject || !message) {
-            formMessage.textContent = 'Prosím vyplň všechna pole!';
-            formMessage.className = 'form-message error';
-            return;
-        }
-
-        // Email validace
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            formMessage.textContent = 'Prosím zadej platný email!';
-            formMessage.className = 'form-message error';
-            return;
-        }
-
-        // Simulace odeslání
-        formMessage.textContent = 'Odesílám zprávu...';
-        formMessage.className = 'form-message success';
-
-        setTimeout(() => {
-            formMessage.textContent = '✓ Děkuji za tvou zprávu! Ozveme se ti brzy.';
-            formMessage.className = 'form-message success';
-            contactForm.reset();
-
-            setTimeout(() => {
-                formMessage.textContent = '';
-                formMessage.className = '';
-            }, 5000);
-        }, 1000);
+        // Formulář se odesílá na process-contact.php
+        // Servery-side validaci a zpracování
+        // Nic zde neděláme, necháme formulář aby se normálně odeslal
+        console.log('Formulář je odesílán na proces-contact.php');
     });
 }
-
-// ============================================
-// ACTIVE NAVIGATION LINK
-// ============================================
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    
-    document.querySelectorAll('section').forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.style.color = '#e94560';
-        } else {
-            link.style.color = 'var(--text-light)';
-        }
-    });
-});
-
-// ============================================
-// PAGE LOAD ANIMATION
-// ============================================
-
-window.addEventListener('load', () => {
-    document.body.style.opacity = '1';
-});
-
-document.body.style.opacity = '0.9';
-document.body.style.transition = 'opacity 0.5s ease';
