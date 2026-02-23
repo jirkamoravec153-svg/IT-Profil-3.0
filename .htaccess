@@ -1,0 +1,27 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Přesměruj request na index.php pokud soubor nebo adresář neexistuje
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [L]
+
+    # Zabezpeči přístup k konfiguračním souborům
+    <FilesMatch "^profile\.json$">
+        Order Deny,Allow
+        Deny from all
+    </FilesMatch>
+
+    <FilesMatch "^process-contact\.php$">
+        Order Deny,Allow
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Bezpečnostní headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
