@@ -1,0 +1,80 @@
+{
+  "name": "Jiří Moravec",
+  "age": 18,
+  "tagline": "Student IT | Robotika | Hardware Nadšenec",
+  "education": {
+    "school": "Střední průmyslová škola na Příbrami",
+    "specialization": "Informační technologie",
+    "description": "Student Střední průmyslové školy na Příbrami"
+  },
+  "aboutMe": [
+    {
+      "icon": "👨‍🎓",
+      "title": "Vzdělání",
+      "content": "Student Střední průmyslové školy na Příbrami",
+      "highlight": "Obor: Informační technologie"
+    },
+    {
+      "icon": "📊",
+      "title": "Věk",
+      "content": "18 let"
+    },
+    {
+      "icon": "🎯",
+      "title": "Motivace",
+      "content": "Pasionát pro IT s chuťí se neustále učit a rozvíjet"
+    }
+  ],
+  "skills": [
+    {
+      "icon": "🤖",
+      "name": "Robotika",
+      "description": "Návrh a stavba robotických systémů, programování a řešení inženýrských problémů"
+    },
+    {
+      "icon": "⚙️",
+      "name": "Hardware",
+      "description": "Znalost počítačových komponent, jejich funkce a optimalizace"
+    },
+    {
+      "icon": "🏒",
+      "name": "Hokej",
+      "description": "Sportovní vytrvalost, týmová práce a disciplína"
+    }
+  ],
+  "interests": [
+    {
+      "number": "01",
+      "title": "Hraní na Počítači",
+      "description": "Místo pouze hraní vidím v počítačích potenciál pro učení a kreativitu"
+    },
+    {
+      "number": "02",
+      "title": "Hokej",
+      "description": "Sport, který mne učí týmové práci, odolnosti a soutěživosti"
+    },
+    {
+      "number": "03",
+      "title": "Můj Obor - IT",
+      "description": "Fascinace technologií a snaha porozumět, jak vše funguje"
+    }
+  ],
+  "goals": [
+    {
+      "icon": "🚀",
+      "title": "Kariéra v IT",
+      "content": "Po ukončení střední školy se chci věnovat IT přímo v praxi. Nebudu pokračovat v dalším formálním vzdělání, ale soustředím se na praktické zkušenosti a reálné projekty."
+    },
+    {
+      "icon": "💡",
+      "title": "Neustálý Rozvoj",
+      "content": "Chci se neustále vzdělávat a sledovat trendy v IT průmyslu prostřednictvím projektů, tutoriálů a praktické práce."
+    }
+  ],
+  "contact": {
+    "email": "jiri.moravec@example.com",
+    "phone": "+420 774 123 456",
+    "location": "Příbram, Česká republika",
+    "linkedin": "https://linkedin.com"
+  }
+}
