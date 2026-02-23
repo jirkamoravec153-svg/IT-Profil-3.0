@@ -1,0 +1,40 @@
+# Operační systém
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# PHP
+vendor/
+composer.lock
+.phpunit.result.cache
+
+# Cache
+cache/
+tmp/
+temp/
+
+# Env
+.env
+.env.local
+.env.*.php
+
+# OS files
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Node (pokud by se později přidal)
+node_modules/
+npm-debug.log
+yarn-error.log
